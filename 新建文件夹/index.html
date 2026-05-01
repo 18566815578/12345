@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>唐山市港湾信息工程学校2026招生简章</title>
+    <style>
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        body {background: #f0f0f0; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; font-family: "Microsoft YaHei", sans-serif;}
+        .flipbook {width: 100vw; height: 100vh; position: relative; perspective: 2000px;}
+        .page {position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: white; background-size: contain; background-repeat: no-repeat; background-position: center; transform-origin: left center; transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1); backface-visibility: hidden; box-shadow: 0 0 20px rgba(0,0,0,0.2);}
+        .page.flipped {transform: rotateY(-180deg);}
+        .controls {position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 20px; z-index: 100;}
+        .btn {padding: 10px 25px; background: #2c3e50; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;}
+        .btn:hover {background: #34495e;}
+        .page-number {position: fixed; top: 20px; right: 20px; background: rgba(0,0,0,0.5); color: white; padding: 5px 15px; border-radius: 5px; z-index: 100;}
+    </style>
+</head>
+<body>
+    <div class="flipbook" id="flipbook">
+        <div class="page" style="background-image: url('page1.jpg')"></div>
+        <div class="page" style="background-image: url('page2.jpg')"></div>
+        <div class="page" style="background-image: url('page3.jpg')"></div>
+        <div class="page" style="background-image: url('page4.jpg')"></div>
+        <div class="page" style="background-image: url('page5.jpg')"></div>
+        <div class="page" style="background-image: url('page6.jpg')"></div>
+        <div class="page" style="background-image: url('page7.jpg')"></div>
+        <div class="page" style="background-image: url('page8.jpg')"></div>
+        <div class="page" style="background-image: url('page9.jpg')"></div>
+        <div class="page" style="background-image: url('page10.jpg')"></div>
+        <div class="page" style="background-image: url('page11.jpg')"></div>
+        <div class="page" style="background-image: url('page12.jpg')"></div>
+        <div class="page" style="background-image: url('page13.jpg')"></div>
+        <div class="page" style="background-image: url('page14.jpg')"></div>
+        <div class="page" style="background-image: url('page15.jpg')"></div>
+        <div class="page" style="background-image: url('page16.jpg')"></div>
+    </div>
+    <div class="controls">
+        <button class="btn" id="prevBtn">上一页</button>
+        <button class="btn" id="nextBtn">下一页</button>
+    </div>
+    <div class="page-number" id="pageNumber">1 / 16</div>
+
+    <script>
+        const pages = document.querySelectorAll('.page');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const pageNumber = document.getElementById('pageNumber');
+        let currentPage = 0;
+        function updatePageNumber() {pageNumber.textContent = `${currentPage + 1} / ${pages.length}`;}
+        function flipNext() {if (currentPage < pages.length - 1) {pages[currentPage].classList.add('flipped'); currentPage++; updatePageNumber();}}
+        function flipPrev() {if (currentPage > 0) {currentPage--; pages[currentPage].classList.remove('flipped'); updatePageNumber();}}
+        nextBtn.addEventListener('click', flipNext);
+        prevBtn.addEventListener('click', flipPrev);
+        document.addEventListener('keydown', (e) => {if (e.key === 'ArrowRight') flipNext(); if (e.key === 'ArrowLeft') flipPrev();});
+        let touchStartX = 0, touchEndX = 0;
+        document.addEventListener('touchstart', (e) => touchStartX = e.changedTouches[0].screenX);
+        document.addEventListener('touchend', (e) => {touchEndX = e.changedTouches[0].screenX; const diff = touchEndX - touchStartX; if (Math.abs(diff) > 50) diff < 0 ? flipNext() : flipPrev();});
+        updatePageNumber();
+    </script>
+</body>
+</html>
